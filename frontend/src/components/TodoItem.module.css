@@ -1,0 +1,264 @@
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: start;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border-strong);
+}
+
+.high {
+  border-left: 4px solid var(--priority-high);
+}
+
+.medium {
+  border-left: 4px solid var(--priority-medium);
+}
+
+.low {
+  border-left: 4px solid var(--priority-low);
+}
+
+.done {
+  opacity: 0.75;
+}
+
+.done .title {
+  text-decoration: line-through;
+  color: var(--text-soft);
+}
+
+.done .description {
+  color: var(--text-muted);
+}
+
+.checkbox {
+  width: 24px;
+  height: 24px;
+  margin-top: 3px;
+  border-radius: 8px;
+  border: 1.5px solid #d7c9bf;
+  background: #fff;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transition: all var(--transition);
+}
+
+.checkbox:hover {
+  border-color: var(--accent);
+}
+
+.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.content {
+  min-width: 0;
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--text);
+  font-weight: 800;
+}
+
+.description {
+  margin-top: 7px;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.meta {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.metaPill {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #fff6ef;
+  border: 1px solid #f2dfd3;
+  color: var(--text-soft);
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.overdue {
+  background: var(--priority-high-bg);
+  color: var(--priority-high);
+  border-color: #f1d1cf;
+}
+
+.priorityBadge {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.badge_high {
+  background: var(--priority-high-bg);
+  color: var(--priority-high);
+}
+
+.badge_medium {
+  background: var(--priority-medium-bg);
+  color: var(--priority-medium);
+}
+
+.badge_low {
+  background: var(--priority-low-bg);
+  color: var(--priority-low);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.iconBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fffaf6;
+  color: var(--text-soft);
+  display: grid;
+  place-items: center;
+  transition: all var(--transition);
+}
+
+.iconBtn:hover {
+  background: white;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.deleteBtn:hover {
+  color: var(--priority-high);
+  background: #fff3f2;
+}
+
+.editing {
+  border-color: #f0cbbb;
+  box-shadow: 0 0 0 4px rgba(232, 93, 67, 0.08);
+}
+
+.editBody {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+
+.editInput,
+.editTextarea,
+.editSelect,
+.editDate {
+  width: 100%;
+  border: 1px solid #efdfd4;
+  background: #fff;
+  color: var(--text);
+  border-radius: 14px;
+}
+
+.editInput,
+.editSelect,
+.editDate {
+  min-height: 46px;
+  padding: 0 14px;
+}
+
+.editTextarea {
+  padding: 14px;
+  resize: vertical;
+}
+
+.editInput:focus,
+.editTextarea:focus,
+.editSelect:focus,
+.editDate:focus {
+  border-color: #efb39f;
+  box-shadow: 0 0 0 4px rgba(232, 93, 67, 0.12);
+}
+
+.editGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.editActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.ghostBtn,
+.primaryBtn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.ghostBtn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-soft);
+}
+
+.primaryBtn {
+  border: none;
+  background: var(--accent);
+  color: white;
+}
+
+.primaryBtn:hover {
+  background: var(--accent-hover);
+}
+
+@media (max-width: 680px) {
+  .item {
+    grid-template-columns: auto 1fr;
+  }
+
+  .actions {
+    grid-column: 2 / 3;
+    margin-top: 6px;
+  }
+
+  .editGrid {
+    grid-template-columns: 1fr;
+  }
+}
